@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: events-block-contacts
+expected_outcome: |
+  kontaktai/index.html gains an 'Užsakymai progoms' block that reuses the page's existing tokens/card/button styles, Lithuanian text, phone link to the real number, single red primary action, works on phone width, nothing pushed.

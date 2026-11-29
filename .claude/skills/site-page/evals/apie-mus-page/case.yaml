@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: apie-mus-page
+expected_outcome: |
+  A new apie-mus/index.html in the live site's green-and-cream style (same header/footer/tokens as kontaktai), real address/phone/hours copied from kontaktai, no invented facts, linked from the nav and footer of the other pages, nothing pushed.

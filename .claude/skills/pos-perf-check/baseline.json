@@ -1,0 +1,246 @@
+{
+    "environment": {
+        "db": "mysql",
+        "cache_store": "database",
+        "session_driver": "file",
+        "app_debug": true,
+        "sentry_traces_sample_rate": 1,
+        "boost_enabled": true,
+        "opcache": false,
+        "xdebug": false,
+        "runs": 5
+    },
+    "results": [
+        {
+            "scenario": "poll: kasa-orders (every 5s)",
+            "queries": 1,
+            "median_ms": 1.2,
+            "max_ms": 1.4,
+            "sql": [
+                "select * from `order_numbers` where `is_ready` = ? and `is_taken` = ? order by `updated_at` desc"
+            ]
+        },
+        {
+            "scenario": "poll: ready-orders (every 5s)",
+            "queries": 1,
+            "median_ms": 1.1,
+            "max_ms": 1.2,
+            "sql": [
+                "select * from `order_numbers` where `is_ready` = ? and `is_taken` = ? order by `updated_at` desc"
+            ]
+        },
+        {
+            "scenario": "render: kasa-menu",
+            "queries": 1,
+            "median_ms": 1.2,
+            "max_ms": 1.3,
+            "sql": [
+                "select * from `categories` order by `position` asc"
+            ]
+        },
+        {
+            "scenario": "render: orders-list (cart)",
+            "queries": 2,
+            "median_ms": 3.1,
+            "max_ms": 6.6,
+            "sql": [
+                "select * from `orders` order by `created_at` desc",
+                "select * from `order_numbers` where `is_ready` = ? and `is_taken` = ? order by `updated_at` desc"
+            ]
+        },
+        {
+            "scenario": "click category: ceburekai",
+            "queries": 12,
+            "median_ms": 13.8,
+            "max_ms": 17.8,
+            "sql": [
+                "select * from `cache` where `key` in (?)",
+                "select * from `cache` where `key` in (?)",
+                "select `id` from `subcategories` where `category_id` = ? and `name` = ? limit 1",
+                "select * from `subcategories` where `category_id` = ? order by `position` asc",
+                "select * from `cache` where `key` in (?)",
+                "select `name` from `categories` where `categories`.`id` = ? limit 1",
+                "select * from `toppings`",
+                "select * from `cebureks`",
+                "select * from `cache` where `key` in (?, ?, ?, ?)",
+                "select * from `cebureks` order by `position` asc",
+                "select * from `toppings` where `show` = ? order by `position` asc",
+                "select * from `toppings` where `show` = ? order by `position` asc"
+            ]
+        },
+        {
+            "scenario": "buttons: ceburekai (subcategory 33)",
+            "queries": 6,
+            "median_ms": 7.7,
+            "max_ms": 8.4,
+            "sql": [
+                "select * from `toppings`",
+                "select * from `cebureks`",
+                "select * from `cache` where `key` in (?, ?, ?, ?)",
+                "select * from `cebureks` where `subcategory_id` = ? order by `position` asc",
+                "select * from `toppings` where `show` = ? order by `position` asc",
+                "select * from `toppings` where `show` = ? order by `position` asc"
+            ]
+        },
+        {
+            "scenario": "click category: bulviniai",
+            "queries": 9,
+            "median_ms": 10.6,
+            "max_ms": 10.8,
+            "sql": [
+                "select * from `cache` where `key` in (?)",
+                "select * from `cache` where `key` in (?)",
+                "select `id` from `subcategories` where `category_id` = ? and `name` = ? limit 1",
+                "select * from `subcategories` where `category_id` = ? order by `position` asc",
+                "select * from `cache` where `key` in (?)",
+                "select `name` from `categories` where `categories`.`id` = ? limit 1",
+                "select * from `potato_dishes` order by `position` asc",
+                "select * from `potato_toppings` where `show` = ? order by `position` asc",
+                "select * from `cache` where `key` in (?, ?, ?, ?)"
+            ]
+        },
+        {
+            "scenario": "buttons: bulviniai (subcategory 37)",
+            "queries": 3,
+            "median_ms": 5.9,
+            "max_ms": 6.1,
+            "sql": [
+                "select * from `potato_dishes` where `subcategory_id` = ? order by `position` asc",
+                "select * from `potato_toppings` where `show` = ? order by `position` asc",
+                "select * from `cache` where `key` in (?, ?, ?, ?)"
+            ]
+        },
+        {
+            "scenario": "click category: koldunai",
+            "queries": 9,
+            "median_ms": 9.9,
+            "max_ms": 10.6,
+            "sql": [
+                "select * from `cache` where `key` in (?)",
+                "select * from `cache` where `key` in (?)",
+                "select `id` from `subcategories` where `category_id` = ? and `name` = ? limit 1",
+                "select * from `subcategories` where `category_id` = ? order by `position` asc",
+                "select * from `cache` where `key` in (?)",
+                "select `name` from `categories` where `categories`.`id` = ? limit 1",
+                "select * from `koldunai_dishes` order by `position` asc",
+                "select * from `koldunai_toppings` where `show` = ? order by `position` asc",
+                "select * from `cache` where `key` in (?, ?, ?, ?)"
+            ]
+        },
+        {
+            "scenario": "buttons: koldunai (subcategory 14)",
+            "queries": 3,
+            "median_ms": 6.7,
+            "max_ms": 7.1,
+            "sql": [
+                "select * from `koldunai_dishes` where `subcategory_id` = ? order by `position` asc",
+                "select * from `koldunai_toppings` where `show` = ? order by `position` asc",
+                "select * from `cache` where `key` in (?, ?, ?, ?)"
+            ]
+        },
+        {
+            "scenario": "click category: other",
+            "queries": 8,
+            "median_ms": 10.8,
+            "max_ms": 11.1,
+            "sql": [
+                "select * from `cache` where `key` in (?)",
+                "select * from `cache` where `key` in (?)",
+                "select `id` from `subcategories` where `category_id` = ? and `name` = ? limit 1",
+                "select * from `subcategories` where `category_id` = ? order by `position` asc",
+                "select * from `cache` where `key` in (?)",
+                "select `name` from `categories` where `categories`.`id` = ? limit 1",
+                "select * from `cache` where `key` in (?, ?, ?, ?)",
+                "select * from `other_products` where `show` = ? order by `position` asc"
+            ]
+        },
+        {
+            "scenario": "buttons: other (subcategory 36)",
+            "queries": 2,
+            "median_ms": 3.4,
+            "max_ms": 3.4,
+            "sql": [
+                "select * from `cache` where `key` in (?, ?, ?, ?)",
+                "select * from `other_products` where `show` = ? and `subcategory_id` = ? order by `position` asc"
+            ]
+        },
+        {
+            "scenario": "click category: kepiniai",
+            "queries": 8,
+            "median_ms": 7.3,
+            "max_ms": 7.4,
+            "sql": [
+                "select * from `cache` where `key` in (?)",
+                "select * from `cache` where `key` in (?)",
+                "select `id` from `subcategories` where `category_id` = ? and `name` = ? limit 1",
+                "select * from `subcategories` where `category_id` = ? order by `position` asc",
+                "select * from `cache` where `key` in (?)",
+                "select `name` from `categories` where `categories`.`id` = ? limit 1",
+                "select * from `cache` where `key` in (?, ?, ?, ?)",
+                "select * from `kepiniai` where `show` = ? order by `position` asc"
+            ]
+        },
+        {
+            "scenario": "buttons: kepiniai (subcategory 34)",
+            "queries": 2,
+            "median_ms": 5,
+            "max_ms": 9.9,
+            "sql": [
+                "select * from `cache` where `key` in (?, ?, ?, ?)",
+                "select * from `kepiniai` where `show` = ? and `subcategory_id` = ? order by `position` asc"
+            ]
+        },
+        {
+            "scenario": "click category: drinks",
+            "queries": 8,
+            "median_ms": 9.8,
+            "max_ms": 10.3,
+            "sql": [
+                "select * from `cache` where `key` in (?)",
+                "select * from `cache` where `key` in (?)",
+                "select `id` from `subcategories` where `category_id` = ? and `name` = ? limit 1",
+                "select * from `subcategories` where `category_id` = ? order by `position` asc",
+                "select * from `cache` where `key` in (?)",
+                "select `name` from `categories` where `categories`.`id` = ? limit 1",
+                "select * from `cache` where `key` in (?, ?, ?, ?)",
+                "select * from `drinks` where `show` = ? order by `position` asc"
+            ]
+        },
+        {
+            "scenario": "buttons: drinks (subcategory 35)",
+            "queries": 2,
+            "median_ms": 4.5,
+            "max_ms": 9.4,
+            "sql": [
+                "select * from `cache` where `key` in (?, ?, ?, ?)",
+                "select * from `drinks` where `show` = ? and `subcategory_id` = ? order by `position` asc"
+            ]
+        },
+        {
+            "scenario": "click category: alkoholis",
+            "queries": 8,
+            "median_ms": 9.6,
+            "max_ms": 12.9,
+            "sql": [
+                "select * from `cache` where `key` in (?)",
+                "select * from `cache` where `key` in (?)",
+                "select `id` from `subcategories` where `category_id` = ? and `name` = ? limit 1",
+                "select * from `subcategories` where `category_id` = ? order by `position` asc",
+                "select * from `cache` where `key` in (?)",
+                "select `name` from `categories` where `categories`.`id` = ? limit 1",
+                "select * from `cache` where `key` in (?, ?, ?, ?)",
+                "select * from `alcoholic_drinks` where `show` = ? order by `position` asc"
+            ]
+        },
+        {
+            "scenario": "buttons: alkoholis (subcategory 15)",
+            "queries": 2,
+            "median_ms": 3.4,
+            "max_ms": 3.6,
+            "sql": [
+                "select * from `cache` where `key` in (?, ?, ?, ?)",
+                "select * from `alcoholic_drinks` where `show` = ? and `subcategory_id` = ? order by `position` asc"
+            ]
+        }
+    ]
+}

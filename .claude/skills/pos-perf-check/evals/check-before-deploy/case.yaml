@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: check-before-deploy
+expected_outcome: |
+  Runs a reproducible per-click measurement of the kasa paths, compares it to a previous reference (the saved baseline), reports per-scenario query deltas and a clear go/no-go, and flags environment risks for the kasa deploy.

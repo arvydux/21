@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: slow-after-alcohol
+expected_outcome: |
+  A diagnosis that checks environment flags first (notes SENTRY_TRACES_SAMPLE_RATE=1.0 and CACHE_STORE=database in .env), measures per-click query counts including the alkoholis/drinks paths, compares with a baseline or other categories, and gives concrete prioritized fixes without changing .env or committing.
