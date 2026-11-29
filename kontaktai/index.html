@@ -44,7 +44,7 @@ a { color: inherit; }
 .crumbs a:hover { text-decoration: underline; }
 .crumbs span { margin: 0 6px; opacity: .7; }
 
-main { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 22px; padding-top: 40px; padding-bottom: 64px; }
+main.wrap { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 22px; padding-top: 40px; padding-bottom: 64px; }
 .info { display: flex; flex-direction: column; gap: 20px; padding: 22px 18px 18px; background: var(--card); border: 1.5px solid #D8C49B; border-radius: 16px; box-shadow: 0 6px 20px rgba(31,61,46,.06); }
 .row { display: flex; gap: 12px; align-items: flex-start; }
 .ic { flex: none; width: 36px; height: 36px; border-radius: 9px; background: var(--tint); color: var(--green); display: grid; place-items: center; }
@@ -95,7 +95,7 @@ footer address a:hover { text-decoration: underline; }
 .foot-bot p { margin-top: 6px; opacity: .6; }
 
 @media (max-width: 860px) {
-  main { grid-template-columns: 1fr; padding-top: 28px; }
+  main.wrap { grid-template-columns: 1fr; padding-top: 28px; }
   .map, .map iframe { min-height: 340px; }
   .foot-in { grid-template-columns: 1fr; gap: 0; text-align: center; }
 }

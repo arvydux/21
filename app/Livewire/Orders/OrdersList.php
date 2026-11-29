@@ -795,10 +795,11 @@ class OrdersList extends Component
     public function categorySums(): array
     {
         $orders = collect($this->orders);
+        $drinkCategories = [3, AlcoholicDrink::ORDER_CATEGORY];
 
         return array_filter([
-            'Kepiniai' => (float) $orders->where('category', '!=', 3)->sum(fn (Order $order): float => $order->order_price * $order->amount),
-            'Gėrimai' => (float) $orders->where('category', 3)->sum(fn (Order $order): float => $order->order_price * $order->amount),
+            'Kepiniai' => (float) $orders->whereNotIn('category', $drinkCategories)->sum(fn (Order $order): float => $order->order_price * $order->amount),
+            'Gėrimai' => (float) $orders->whereIn('category', $drinkCategories)->sum(fn (Order $order): float => $order->order_price * $order->amount),
             'Pakuotės' => (float) $orders->sum(fn (Order $order): float => $order->chargedPackage() * $order->amount),
         ], fn (float $sum): bool => $sum > 0);
     }

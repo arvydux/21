@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Orders;
 
+use App\Models\AlcoholicDrink;
 use App\Models\Order;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -26,7 +27,7 @@ class CategorySum extends Component
     public function summarizeDrinks()
     {
         $this->drinksSum = 0;
-        $ordersWithPackages = Order::where('category', 3)->get();
+        $ordersWithPackages = Order::whereIn('category', [3, AlcoholicDrink::ORDER_CATEGORY])->get();
         foreach ($ordersWithPackages as $order) {
             $this->drinksSum += $order->amount * $order->order_price;
         }
@@ -35,7 +36,7 @@ class CategorySum extends Component
     public function summarizeBakery()
     {
         $this->bakerySum = 0;
-        $ordersWithPackages = Order::where('category', '!=', 3)->get();
+        $ordersWithPackages = Order::whereNotIn('category', [3, AlcoholicDrink::ORDER_CATEGORY])->get();
         foreach ($ordersWithPackages as $order) {
             $this->bakerySum += $order->amount * $order->order_price;
         }

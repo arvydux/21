@@ -2,6 +2,7 @@
 
 use App\Livewire\Buttons\Drinks;
 use App\Livewire\Orders\OrdersList;
+use App\Models\AlcoholicDrink;
 use App\Models\Drink;
 use App\Models\Order;
 use Livewire\Livewire;
@@ -150,6 +151,17 @@ it('splits the cart sum into food, drinks and packages', function () {
         'Pakuotės' => 0.40,
     ], 0.001);
     $component->assertSeeInOrder(['Kepiniai', '7,00 €', 'Gėrimai', '2,00 €', 'Pakuotės', '0,40 €', 'Iš viso', '9,40 €']);
+});
+
+it('counts alcoholic drinks in the drinks sum, not in the food sum', function () {
+    Order::create(['name' => json_encode([['Čeburekas' => '3.00']]), 'order_price' => 3.00, 'amount' => 1, 'category' => 1]);
+    Order::create(['name' => json_encode([['Švyturys' => '4.00']]), 'order_price' => 4.00, 'amount' => 2, 'category' => AlcoholicDrink::ORDER_CATEGORY]);
+    Order::create(['name' => json_encode([['Kava juoda' => '2.00']]), 'order_price' => 2.00, 'amount' => 1, 'category' => 3]);
+
+    expect(Livewire::test(OrdersList::class)->instance()->categorySums())->toEqualWithDelta([
+        'Kepiniai' => 3.00,
+        'Gėrimai' => 10.00,
+    ], 0.001);
 });
 
 it('hides the empty category sums', function () {
