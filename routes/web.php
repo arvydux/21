@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdVideosController;
 use App\Http\Controllers\OnlineOrdersController;
 use App\Http\Middleware\EnsureOnlineOrdersEnabled;
 use App\Models\OrderNumbers;
@@ -25,6 +26,10 @@ Route::withoutMiddleware([\Illuminate\Foundation\Http\Middleware\ValidateCsrfTok
     Route::view('orders', 'orders')
         // ->middleware(['auth', 'verified'])
         ->name('orders');
+
+    Route::get('orders/screen-videos', [AdVideosController::class, 'index'])->name('orders.screen-videos');
+    Route::post('settings/screen-videos/chunk', [AdVideosController::class, 'storeChunk'])->name('settings.screen-videos.chunk');
+    Route::post('settings/screen-videos/{adVideo}/poster', [AdVideosController::class, 'storePoster'])->name('settings.screen-videos.poster');
 
     Route::middleware(EnsureOnlineOrdersEnabled::class)->group(function () {
         Route::get('online', [OnlineOrdersController::class, 'show'])->name('online-orders');

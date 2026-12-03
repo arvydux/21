@@ -35,6 +35,12 @@
                     class="px-4 py-2 text-sm font-medium transition-colors -mb-px">
                     {{ __('Subkategorijos') }}
                 </button>
+                <button
+                    @click="tab = 'reklama'"
+                    :class="tab === 'reklama' ? 'border-b-2 border-white text-white' : 'text-white/50 hover:text-white/80'"
+                    class="px-4 py-2 text-sm font-medium transition-colors -mb-px">
+                    {{ __('Reklama') }}
+                </button>
             </div>
 
             {{-- Dizainas tab --}}
@@ -121,6 +127,11 @@
 
                     <livewire:subcategory-layout-picker />
                 </div>
+            </div>
+
+            {{-- Reklama tab --}}
+            <div x-show="tab === 'reklama'" x-transition>
+                <livewire:ad-videos-settings />
             </div>
 
         </div>
