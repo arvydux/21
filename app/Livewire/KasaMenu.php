@@ -29,7 +29,7 @@ class KasaMenu extends Component
 
     public function render()
     {
-        $this->categories = Category::orderBy('position')->get();
+        $this->categories = Category::inCashierOrder();
 
         return view('livewire.kasa-menu');
     }

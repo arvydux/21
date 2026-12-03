@@ -7,6 +7,7 @@ use App\Models\Ceburek;
 use App\Models\Drink;
 use App\Models\Kepiniai;
 use App\Models\KoldunaiDish;
+use App\Models\LunchDish;
 use App\Models\OtherProduct;
 use App\Models\PotatoDish;
 use App\Models\Subcategory;
@@ -30,6 +31,7 @@ class MenuSubcategory extends Component
         'bulviniai' => PotatoDish::class,
         'koldunai' => KoldunaiDish::class,
         'alkoholis' => AlcoholicDrink::class,
+        'pietus' => LunchDish::class,
     ];
 
     public ?int $categoryId = null;

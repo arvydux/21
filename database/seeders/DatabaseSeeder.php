@@ -44,6 +44,7 @@ class DatabaseSeeder extends Seeder
             ComboSubcategorySeeder::class,
             ZemaiciuBlynaiSubcategorySeeder::class,
             BulviniaiBlynaiSubcategorySeeder::class,
+            LunchSeeder::class,
             DefaultSubcategorySeeder::class,
         ]);
     }

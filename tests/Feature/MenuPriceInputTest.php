@@ -105,10 +105,12 @@ it('sets the package price of every product in a category at once', function (st
     'kiti' => [Tables\OtherProductsTable::class, Models\OtherProduct::class],
     'bulviniai' => [Tables\PotatoDishesTable::class, Models\PotatoDish::class],
     'koldūnai' => [Tables\KoldunaiDishesTable::class, Models\KoldunaiDish::class],
+    'pietūs' => [Tables\LunchDishesTable::class, Models\LunchDish::class],
     'alkoholis' => [Tables\AlcoholicDrinksTable::class, Models\AlcoholicDrink::class],
     'priedai' => [Tables\ToppingsTable::class, Models\Topping::class],
     'bulvinių priedai' => [Tables\PotatoToppingsTable::class, Models\PotatoTopping::class],
     'koldūnų priedai' => [Tables\KoldunaiToppingsTable::class, Models\KoldunaiTopping::class],
+    'pietų priedai' => [Tables\LunchToppingsTable::class, Models\LunchTopping::class],
 ]);
 
 it('sets the price of every product at once and leaves other categories alone', function () {

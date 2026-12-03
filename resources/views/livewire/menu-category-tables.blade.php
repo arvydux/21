@@ -21,6 +21,12 @@
         @if($buttonName === 'alkoholis')
             <livewire:dynamic-component :component="'menu.tables.alcoholic-drinks-table'" />
         @endif
+        @if($buttonName === 'pietus')
+            <livewire:dynamic-component :component="'menu.tables.lunch-dishes-table'" />
+        @endif
+        @if($buttonName === 'lunch-toppings')
+            <livewire:dynamic-component :component="'menu.tables.lunch-toppings-table'" />
+        @endif
         @if($buttonName === 'toppings')
             <livewire:dynamic-component :component="'menu.tables.toppings-table'" />
         @endif

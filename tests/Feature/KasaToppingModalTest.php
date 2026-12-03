@@ -2,6 +2,7 @@
 
 use App\Livewire\Buttons\Ceburekai;
 use App\Livewire\Buttons\KoldunaiDishes;
+use App\Livewire\Buttons\LunchDishes;
 use App\Livewire\Buttons\PotatoDishes;
 use App\Models\Topping;
 
@@ -19,6 +20,7 @@ it('shows the toppings popup of every dish in the cashier design', function (str
     'čeburekai' => [Ceburekai::class, 'choose-toppings'],
     'potato dishes' => [PotatoDishes::class, 'choose-potato-toppings'],
     'koldūnai' => [KoldunaiDishes::class, 'choose-koldunai-toppings'],
+    'pietūs' => [LunchDishes::class, 'choose-lunch-toppings'],
 ]);
 
 it('shows each topping with its price', function () {

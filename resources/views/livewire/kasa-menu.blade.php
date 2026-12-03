@@ -1,8 +1,8 @@
-<div x-data x-init="initSwapSortable($el, $wire, 'updateOrder')"
+<div wire:poll.600s x-data x-init="initSwapSortable($el, $wire, 'updateOrder')"
      class="flex h-full flex-col gap-1.5">
     @foreach($categories as $categoryName)
         @php $isSelected = $categoryMenuClicked === $categoryName->component_name; @endphp
-        <div data-sortable-id="{{ $categoryName->id }}" wire:key="category-{{ $categoryName->id }}"
+        <div @if(! $categoryName->isLunch()) data-sortable-id="{{ $categoryName->id }}" @endif wire:key="category-{{ $categoryName->id }}"
              wire:click="categoryButtonClicked(@js($categoryName->component_name), {{ $categoryName->id }})"
              class="relative flex min-h-14 max-h-24 flex-1 touch-manipulation cursor-pointer select-none items-center rounded-2xl px-5 font-nunito
                     transition-all duration-100 active:scale-[0.97]

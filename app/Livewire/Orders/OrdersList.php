@@ -10,6 +10,8 @@ use App\Models\FreeNumbers;
 use App\Models\Kepiniai;
 use App\Models\KoldunaiDish;
 use App\Models\KoldunaiTopping;
+use App\Models\LunchDish;
+use App\Models\LunchTopping;
 use App\Models\Order;
 use App\Models\OrderNumbers;
 use App\Models\OtherProduct;
@@ -195,6 +197,7 @@ class OrdersList extends Component
         $this->decrementPotatoDishLeft();
         $this->decrementKoldunaiDishLeft();
         $this->decrementAlcoholicDrinkLeft();
+        $this->decrementLunchDishLeft();
         $this->resetOrders();
         $this->byPhone = false;
 
@@ -407,6 +410,30 @@ class OrdersList extends Component
                     if ($alcoholicDrink) {
                         $alcoholicDrink->left = max(0, $alcoholicDrink->left - $order->amount);
                         $alcoholicDrink->save();
+                    }
+                }
+            }
+        }
+    }
+
+    private function decrementLunchDishLeft(): void
+    {
+        foreach (Order::where('category', LunchDish::ORDER_CATEGORY)->get() as $order) {
+            foreach (json_decode($order->name, true) as $item) {
+                foreach ($item as $productName => $price) {
+                    $product = LunchDish::where('name', $productName)->whereNotNull('left')->first();
+                    if ($product) {
+                        $product->left = max(0, $product->left - $order->amount);
+                        $product->save();
+                    }
+                }
+            }
+            foreach (json_decode($order->toppings, true) ?? [] as $toppingItem) {
+                foreach ($toppingItem as $toppingName => $price) {
+                    $topping = LunchTopping::where('name', $toppingName)->whereNotNull('left')->first();
+                    if ($topping) {
+                        $topping->left = max(0, $topping->left - $order->amount);
+                        $topping->save();
                     }
                 }
             }

@@ -20,3 +20,6 @@
 @if($buttonName === 'alkoholis')
     <livewire:dynamic-component :component="'buttons.alcoholic-drinks'" :subcategoryId="$selectedSubcategoryId" :showAll="$__showAll" :key="'alkoholis-'.$__key" />
 @endif
+@if($buttonName === 'pietus')
+    <livewire:dynamic-component :component="'buttons.lunch-dishes'" :subcategoryId="$selectedSubcategoryId" :showAll="$__showAll" :key="'pietus-'.$__key" />
+@endif
