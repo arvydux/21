@@ -105,8 +105,8 @@ html[lang="lt"] .tm[lang="lt"], html[lang="ru"] .tm[lang="ru"], html[lang="en"] 
   var langs = ['lt', 'ru', 'en', 'pl'];
   var desktop = matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches;
   var book = desktop
-    ? { src: '/menu.html?embed&pdf=a4', pdf: '/menus/menu-prusakovu-a4.pdf', start: { lt: 2, ru: 11, en: 20, pl: 29 } }
-    : { src: '/menu.html?embed', pdf: '/menus/menu-prusakovu.pdf', start: { lt: 2, ru: 18, en: 34, pl: 50 } };
+    ? { src: '/menu.html?embed&pdf=a4', pdf: '/menus/menu-prusakovu-a4.pdf', start: { lt: 2, ru: 15, en: 28, pl: 41 } }
+    : { src: '/menu.html?embed', pdf: '/menus/menu-prusakovu.pdf', start: { lt: 2, ru: 22, en: 42, pl: 62 } };
   var frame = document.getElementById('flipbook');
   function stored() { try { return localStorage.getItem('menu-lang'); } catch (e) { return null; } }
   function remember(l) { try { localStorage.setItem('menu-lang', l); } catch (e) {} }
