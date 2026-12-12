@@ -76,6 +76,10 @@ Default connection is SQLite. MySQL is also supported — set `DB_CONNECTION=mys
 
 Audio files (`public/12.mp3`, `public/14.mp3`) are played as order-ready notifications in the browser.
 
+## Public site (prusakovuuzeiga.lt)
+
+Not in this repo's web root any more: since 2026-12-13 prusakovuuzeiga.lt is the Cloudflare Worker `prusakovu-site` (`cloudflare/site/`), a copy of the tested demo site `cloudflare/demo/public/` (demo.prusakovuuzeiga.lt, Worker `prusakovu-demo`). Change and check the demo first (`cd cloudflare/demo && npx -y wrangler@4 deploy`), then publish it with `cd cloudflare/site && ./build.sh && npx -y wrangler@4 deploy`. Pushing `main` does not publish anything. The menu PDFs served by the site live in `cloudflare/demo/public/assets/` (`menu.pdf` A4, `menu-book.pdf` light A4 for the book view, `menu-mobile.pdf` phone); the master copies are `menus/menu-prusakovu-a4.pdf` and `menus/menu-prusakovu.pdf`. Menu items shown as HTML are in `cloudflare/demo/public/meniu/data.js`.
+
 ===
 
 <laravel-boost-guidelines>
