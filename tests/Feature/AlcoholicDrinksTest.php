@@ -11,6 +11,7 @@ use App\Models\Drink;
 use App\Models\FreeNumbers;
 use App\Models\Order;
 use App\Models\Subcategory;
+use Database\Seeders\CiderSeeder;
 use Database\Seeders\DraftBeerSeeder;
 use Livewire\Livewire;
 
@@ -213,7 +214,44 @@ it('adds the cider to a "Sidras" subcategory after the draft beers', function ()
     expect($subcategory->category_id)->toBe($this->category->id)
         ->and($subcategory->position)->toBe(2)
         ->and(AlcoholicDrink::where('subcategory_id', $subcategory->id)->get()->map(fn (AlcoholicDrink $drink) => [$drink->number, $drink->name, (float) $drink->price])->all())
-        ->toBe([[1, 'Vilkmergės CRAFT sidras (400 ml)', 4.6]]);
+        ->toBe([
+            [1, 'Vilkmergės CRAFT sidras (400 ml)', 4.6],
+            [2, 'Vilkmergės ROSÉ sidras (500 ml)', 4.6],
+            [3, 'Vilkmergės SALDUS sidras (500 ml)', 4.6],
+            [4, 'Vilkmergės CRAFT spanguolių sidras (500 ml)', 4.6],
+        ]);
+});
+
+it('adds the new ciders after the CRAFT cider on an existing deployment', function () {
+    $sidras = Subcategory::create(['name' => 'Sidras', 'category_id' => $this->category->id, 'position' => 2]);
+    $craft = AlcoholicDrink::factory()->create([
+        'number' => 1, 'name' => 'Vilkmergės CRAFT sidras (400 ml)', 'price' => 4.80, 'subcategory_id' => $sidras->id,
+    ]);
+
+    $migration = require database_path('migrations/2026_12_12_200939_add_vilkmerges_ciders.php');
+    $migration->up();
+    $migration->up();
+
+    $ciders = AlcoholicDrink::where('subcategory_id', $sidras->id)->orderBy('position')->get();
+
+    expect($ciders->map(fn (AlcoholicDrink $drink) => [$drink->number, $drink->name, (float) $drink->price, (bool) $drink->show])->all())
+        ->toBe([
+            [1, 'Vilkmergės CRAFT sidras (400 ml)', 4.8, true],
+            [2, 'Vilkmergės ROSÉ sidras (500 ml)', 4.6, true],
+            [3, 'Vilkmergės SALDUS sidras (500 ml)', 4.6, true],
+            [4, 'Vilkmergės CRAFT spanguolių sidras (500 ml)', 4.6, true],
+        ])
+        ->and($ciders->first()->is($craft))->toBeTrue()
+        ->and(Subcategory::where('name', 'Sidras')->count())->toBe(1);
+});
+
+it('adds a new cider to the cart with one click', function () {
+    (new CiderSeeder)->run();
+
+    Livewire::test(AlcoholicDrinks::class)->call('addProduct', 'Vilkmergės ROSÉ sidras (500 ml)', '4.60');
+
+    expect(json_decode(Order::sole()->name, true))->toBe([['Vilkmergės ROSÉ sidras (500 ml)' => '4.60']])
+        ->and((float) Order::sole()->order_price)->toBe(4.6);
 });
 
 it('adds the wines to a "Vynas" subcategory', function () {

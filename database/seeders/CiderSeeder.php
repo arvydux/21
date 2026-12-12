@@ -25,6 +25,9 @@ class CiderSeeder extends NumberedDrinkSeeder
     {
         return [
             ['number' => 1, 'name' => 'Vilkmergės CRAFT sidras (400 ml)', 'price' => 4.60],
+            ['number' => 2, 'name' => 'Vilkmergės ROSÉ sidras (500 ml)', 'price' => 4.60],
+            ['number' => 3, 'name' => 'Vilkmergės SALDUS sidras (500 ml)', 'price' => 4.60],
+            ['number' => 4, 'name' => 'Vilkmergės CRAFT spanguolių sidras (500 ml)', 'price' => 4.60],
         ];
     }
 }
