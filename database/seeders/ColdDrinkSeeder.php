@@ -41,7 +41,7 @@ class ColdDrinkSeeder extends NumberedDrinkSeeder
     protected function products(): array
     {
         return [
-            ['number' => 1, 'name' => 'Apelsinų sultys', 'price' => 2.50],
+            ['number' => 1, 'name' => 'Apelsinų sultys', 'price' => 3.00],
             ['number' => 2, 'name' => 'Obuolių sultys', 'price' => 2.50],
             ['number' => 3, 'name' => 'Pomidorų sultys', 'price' => 2.50],
             ['number' => 4, 'name' => 'Pepsi (330 ml)', 'price' => 1.80],

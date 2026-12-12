@@ -95,7 +95,7 @@ it('skips replacing cold drinks on a fresh database', function () {
 function coldDrinksMenu(): array
 {
     return [
-        [1, 'Apelsinų sultys', 2.5],
+        [1, 'Apelsinų sultys', 3.0],
         [2, 'Obuolių sultys', 2.5],
         [3, 'Pomidorų sultys', 2.5],
         [4, 'Pepsi (330 ml)', 1.8],
@@ -188,4 +188,15 @@ it('renames "Šalti gėrimai" to "Gaivieji gėrimai" keeping its drinks', functi
     expect($coldDrinks->fresh()->name)->toBe('Gaivieji gėrimai')
         ->and($juice->fresh()->subcategory_id)->toBe($coldDrinks->id)
         ->and(Subcategory::where('name', 'Šalti gėrimai')->exists())->toBeFalse();
+});
+
+it('raises the orange juice price to 3,00 €', function () {
+    $softDrinks = Subcategory::create(['name' => 'Gaivieji gėrimai', 'category_id' => $this->category->id, 'position' => 2]);
+    $orange = Drink::create(['name' => 'Apelsinų sultys', 'number' => 1, 'price' => 2.5, 'show' => true, 'position' => 1, 'subcategory_id' => $softDrinks->id]);
+    $apple = Drink::create(['name' => 'Obuolių sultys', 'number' => 2, 'price' => 2.5, 'show' => true, 'position' => 2, 'subcategory_id' => $softDrinks->id]);
+
+    (require database_path('migrations/2026_12_12_131348_update_orange_juice_price.php'))->up();
+
+    expect((float) $orange->fresh()->price)->toBe(3.0)
+        ->and((float) $apple->fresh()->price)->toBe(2.5);
 });
