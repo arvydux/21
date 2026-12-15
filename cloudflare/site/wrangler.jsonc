@@ -1,0 +1,17 @@
+// prusakovuuzeiga.lt: the public site. ./public is its only source since 2026-12-13
+// (edit it directly; ../demo is a separate test copy that is no longer touched).
+// Publish: npx -y wrangler@4 deploy
+{
+  "name": "prusakovu-site",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "routes": [
+    { "pattern": "prusakovuuzeiga.lt", "custom_domain": true },
+    { "pattern": "www.prusakovuuzeiga.lt", "custom_domain": true }
+  ]
+}

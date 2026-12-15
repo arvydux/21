@@ -1,0 +1,4 @@
+.wrangler/
+# Videos are deployed from disk with wrangler; too big for git
+*.mp4
+.DS_Store
