@@ -54,6 +54,8 @@
   ol.scenes li{list-style:none;counter-increment:s;position:relative;padding:12px 0 12px 54px;border-bottom:1px dashed var(--line)}
   ol.scenes li::before{content:counter(s);position:absolute;left:0;top:12px;width:34px;height:34px;border-radius:50%;background:var(--green);color:var(--gold-light);font-family:"Cormorant Garamond",serif;font-size:20px;display:flex;align-items:center;justify-content:center}
   ol.scenes q{display:block;quotes:none;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--gold-text)}
+  ol.scenes q.more{font-size:17px;margin-top:2px}
+  .captions li small{display:block;font-size:17px;font-style:italic;color:var(--muted);margin-top:2px}
   .notes{background:var(--green);color:var(--cream);padding:64px 0}
   .notes h2{font-size:clamp(32px,4vw,48px);color:var(--cream)}
   .notes ul{margin-top:24px;display:grid;gap:14px;max-width:820px}
@@ -85,24 +87,24 @@
   <div class="eyebrow" style="color:var(--gold-text)">Ролик 1</div>
   <h2>Танцующий <em>«Kaimiškas»</em></h2>
   <div class="sub">22 секунды, с музыкой</div>
-  <p class="lead">Маскот в перчатках и кроссовках танцует деревенскую польку на деревянном полу: прыгает, стоит руки в боки, крутится с зелёным луком в руке. В финале подпрыгивает, щёлкает каблуками, и к его ногам падают омлет, колбаски, укроп и сыр. Музыка весёлая, фолк с аккордеоном.</p>
+  <p class="lead">Маскот в перчатках и кроссовках танцует деревенскую польку на деревянном полу: прыгает, стоит руки в боки, крутится с зелёным луком в руке. В финале подпрыгивает, щёлкает каблуками, и к его ногам падают омлет, колбаски, маринованные огурцы, укроп и сыр. Музыка весёлая, фолк с аккордеоном.</p>
   <ul class="captions">
     <li><span>Сцена 1</span>„Kaimiškas“ <em>naujas čeburekas</em></li>
-    <li><span>Сцена 2</span>Omletas, kiauliena <em>ir medžiotojų dešrelės.</em></li>
-    <li><span>Сцена 3</span>Tikras kaimo <em>skonis.</em></li>
+    <li><span>Сцена 2</span>Tikras kaimo <em>skonis</em><small>Omletas, medžiotojų dešrelės, kiauliena, marinuoti agurkai, krapai, svogūnų laiškai, sūris</small></li>
+    <li><span>Сцена 3</span>Traškus išorėje, <em>sultingas viduje.</em></li>
     <li><span>Сцена 4</span>Skonis, dėl kurio <em>norisi sugrįžti.</em></li>
     <li><span>Финал</span>Логотип и адрес</li>
   </ul>
   <div class="grid g2">
     <div class="card">
-      <video controls playsinline preload="metadata" src="kaimiskas_soka_9x16.mp4"></video>
+      <video controls playsinline preload="metadata" src="kaimiskas_soka_9x16.mp4?v=2"></video>
       <div class="cap"><h3>Вертикальный</h3><div class="fmt">9:16 · Reels, TikTok, Stories</div>
-        <div class="links"><a class="btn" href="kaimiskas_soka_9x16.mp4" download>Скачать</a></div></div>
+        <div class="links"><a class="btn" href="kaimiskas_soka_9x16.mp4?v=2" download>Скачать</a></div></div>
     </div>
     <div class="card">
-      <video controls playsinline preload="metadata" src="kaimiskas_soka_16x9.mp4"></video>
+      <video controls playsinline preload="metadata" src="kaimiskas_soka_16x9.mp4?v=2"></video>
       <div class="cap"><h3>Горизонтальный</h3><div class="fmt">16:9 · YouTube, Facebook, экраны</div>
-        <div class="links"><a class="btn" href="kaimiskas_soka_16x9.mp4" download>Скачать</a></div></div>
+        <div class="links"><a class="btn" href="kaimiskas_soka_16x9.mp4?v=2" download>Скачать</a></div></div>
     </div>
   </div>
 </div></section>
@@ -115,29 +117,29 @@
   <p class="lead">Блюдо показано реалистично, в стиле ваших фото: дубовый стол, серая тарелка. Переходы мягкие, шрифты как на сайте. Для каждого формата раскладка своя.</p>
   <ol class="scenes">
     <li>Камера медленно наезжает на горячий целый чебурек с паром.<q>Naujiena · „Kaimiškas“ čeburekas</q></li>
-    <li>Облёт раскрытого чебурека.<q>Omletas ir medžiotojų dešrelės</q></li>
+    <li>Облёт раскрытого чебурека.<q>Sotus kaimiškas įdaras</q><q class="more">Omletas, medžiotojų dešrelės, kiauliena, marinuoti agurkai, krapai, svogūnų laiškai, sūris</q></li>
     <li>Вилка поднимает начинку, тянется сыр.<q>Traškus išorėje, sultingas viduje.</q></li>
-    <li>Вид сверху с полным составом.<q>omletas, medžiotojų dešrelės, kiauliena, krapai, svogūnų laiškai, sūris</q></li>
+    <li>Вид сверху с полным составом.<q>omletas, medžiotojų dešrelės, kiauliena, marinuoti agurkai, krapai, svogūnų laiškai, sūris</q></li>
     <li>Логотип, «Užsuk paragauti!», адрес и сайт.</li>
   </ol>
   <div class="grid g3">
     <div class="card">
-      <video controls playsinline preload="metadata" loop src="kaimiskas_monitoriams_1920x1080.mp4"></video>
+      <video controls playsinline preload="metadata" loop src="kaimiskas_monitoriams_1920x1080.mp4?v=2"></video>
       <div class="cap"><h3>Мониторы в зале</h3><div class="fmt">1920×1080 · без звука · зациклен</div>
         <p>Видео справа, текст слева на зелёном фоне. Понятен без звука, конец переходит в начало без скачка — можно крутить по кругу.</p>
-        <div class="links"><a class="btn" href="kaimiskas_monitoriams_1920x1080.mp4" download>Скачать</a></div></div>
+        <div class="links"><a class="btn" href="kaimiskas_monitoriams_1920x1080.mp4?v=2" download>Скачать</a></div></div>
     </div>
     <div class="card">
-      <video controls playsinline preload="metadata" src="kaimiskas_tiktok_1080x1920.mp4"></video>
+      <video controls playsinline preload="metadata" src="kaimiskas_tiktok_1080x1920.mp4?v=2"></video>
       <div class="cap"><h3>TikTok</h3><div class="fmt">1080×1920 · с музыкой</div>
         <p>Текст сверху, вне зон, которые закрывают кнопки и подпись приложения.</p>
-        <div class="links"><a class="btn" href="kaimiskas_tiktok_1080x1920.mp4" download>С музыкой</a><a class="btn alt" href="kaimiskas_tiktok_be_muzikos.mp4" download>Без музыки</a></div></div>
+        <div class="links"><a class="btn" href="kaimiskas_tiktok_1080x1920.mp4?v=2" download>С музыкой</a><a class="btn alt" href="kaimiskas_tiktok_be_muzikos.mp4?v=2" download>Без музыки</a></div></div>
     </div>
     <div class="card">
-      <video controls playsinline preload="metadata" src="kaimiskas_facebook_1080x1350.mp4"></video>
+      <video controls playsinline preload="metadata" src="kaimiskas_facebook_1080x1350.mp4?v=2"></video>
       <div class="cap"><h3>Facebook</h3><div class="fmt">1080×1350 · с музыкой</div>
         <p>Видео на весь кадр, текст на мягком затемнении.</p>
-        <div class="links"><a class="btn" href="kaimiskas_facebook_1080x1350.mp4" download>С музыкой</a><a class="btn alt" href="kaimiskas_facebook_be_muzikos.mp4" download>Без музыки</a></div></div>
+        <div class="links"><a class="btn" href="kaimiskas_facebook_1080x1350.mp4?v=2" download>С музыкой</a><a class="btn alt" href="kaimiskas_facebook_be_muzikos.mp4?v=2" download>Без музыки</a></div></div>
     </div>
   </div>
 </div></section>
